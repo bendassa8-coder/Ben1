@@ -1,0 +1,8 @@
+{
+  "name": "Brahakmi Massage & Wellness",
+  "description": "Therapeutic massage rituals, organic botanical oils, and wellness appointment booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

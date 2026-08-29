@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-display: 'Marcellus', 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-script: 'Pinyon Script', cursive;
+  
+  /* Complete 16-Color Coastal Harmony Integration (Sea Salt & Deep Oceanside):
+     ROW 1 (Airy healing tones):
+     1. Healing Aloe:        #D1DED9
+     2. Sea Salt:            #CDD2CE
+     3. Beach Glass:         #B0BEB8
+     4. Woodlawn Blue:       #BAC7C5
+     
+     ROW 2 (Tranquil beach blues/greens):
+     5. Palladian Blue:      #B5C8C4
+     6. Wythe Blue:          #9CB1AC
+     7. Drizzle:             #7BA09F
+     8. Wmsburg Wythe Blue:  #6B8F91
+     
+     ROW 3 (Sophisticated marine teals):
+     9. Stone Blue:          #5B7E86
+     10. Sea Star:           #789295
+     11. Aegean Teal:        #4C6E76
+     12. Oceanside:          #005B6C
+     
+     ROW 4 (Deep ocean anchors):
+     13. SW Deep Teal:       #0D3F47
+     14. BM Slate:           #314951
+     15. F&B Ocean Trench:   #2A3B43
+     16. BM Deep Ocean:      #09373D
+  */
+  --color-mineral-950: #09373D; /* Deepest sea ocean anchor for headings */
+  --color-mineral-900: #2A3B43; /* Rich ocean trench charcoal for body text */
+  --color-mineral-800: #314951; /* Coastal slate */
+  --color-mineral-700: #005B6C; /* Oceanside teal highlight */
+  --color-mineral-600: #4C6E76; /* Aegean Teal secondary focus */
+  --color-mineral-500: #5B7E86; /* Stone Blue interactive borders */
+  --color-mineral-400: #7BA09F; /* Drizzle soft blue */
+  --color-mineral-300: #BAC7C5; /* Woodlawn Blue dividers */
+  --color-mineral-200: #CDD2CE; /* Sea Salt light background plate */
+  --color-mineral-100: #D1DED9; /* Healing Aloe softest backdrop */
+  --color-mineral-50:  #FAFBFB; /* Pure crisp sea mist white */
+  
+  /* Redefine white as a clean light sea-mist glass plate */
+  --color-white: #FAFBFB;
+  
+  /* Direct color aliases for individual highlights */
+  --color-plum-bloom: #005B6C; /* Mapping plum-bloom highlight class to beautiful SW Oceanside */
+  --color-rose-quartz: #4C6E76; /* Mapping rose-quartz highlight to Aegean Teal */
+  --color-soft-stone: #B0BEB8;  /* Mapping soft-stone to Beach Glass */
+  --color-sea-foam: #CDD2CE;    /* Mapping sea-foam to Sea Salt */
+  --color-warm-charcoal: #2A3B43;
+}
+
+html, body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background-color: #D1DED9;
+  color: #2A3B43;
+}
+
+@layer utilities {
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Breathtaking multi-stop background featuring every single one of the 16 paint color swatches */
+  .bg-spa-canvas {
+    background-color: #D1DED9; /* Healing Aloe base */
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(205, 210, 206, 0.40) 0px, transparent 55%),     /* Sea Salt */
+      radial-gradient(at 100% 0%, rgba(176, 190, 184, 0.35) 0px, transparent 50%),   /* Beach Glass */
+      radial-gradient(at 50% 0%, rgba(186, 199, 197, 0.30) 0px, transparent 55%),    /* Woodlawn Blue */
+      radial-gradient(at 0% 40%, rgba(181, 200, 196, 0.30) 0px, transparent 60%),    /* Palladian Blue */
+      radial-gradient(at 50% 40%, rgba(156, 177, 172, 0.25) 0px, transparent 55%),   /* Wythe Blue */
+      radial-gradient(at 100% 40%, rgba(123, 160, 159, 0.22) 0px, transparent 55%),  /* Drizzle */
+      radial-gradient(at 0% 70%, rgba(107, 143, 145, 0.20) 0px, transparent 60%),    /* Williamsburg Wythe */
+      radial-gradient(at 50% 70%, rgba(91, 126, 134, 0.18) 0px, transparent 55%),    /* Stone Blue */
+      radial-gradient(at 100% 70%, rgba(120, 146, 149, 0.22) 0px, transparent 60%),  /* Sea Star */
+      radial-gradient(at 30% 100%, rgba(76, 110, 118, 0.15) 0px, transparent 50%),   /* Aegean Teal */
+      radial-gradient(at 70% 100%, rgba(0, 91, 108, 0.12) 0px, transparent 50%),     /* Oceanside */
+      radial-gradient(at 0% 100%, rgba(13, 63, 71, 0.10) 0px, transparent 55%),      /* SW Deep Teal */
+      radial-gradient(at 100% 100%, rgba(49, 73, 81, 0.12) 0px, transparent 55%),    /* BM Slate */
+      radial-gradient(at 50% 20%, rgba(42, 59, 67, 0.05) 0px, transparent 65%),      /* F&B Ocean Trench */
+      radial-gradient(at 20% 80%, rgba(9, 55, 61, 0.08) 0px, transparent 55%),       /* BM Deep Ocean */
+      radial-gradient(at 80% 20%, rgba(250, 251, 251, 0.45) 0px, transparent 50%);   /* Crisp sea mist highlighting */
+    background-attachment: fixed;
+  }
+  
+  .bg-palette-hero-gradient {
+    background: linear-gradient(180deg, rgba(123, 160, 159, 0.2) 0%, rgba(181, 200, 196, 0.25) 50%, #D1DED9 100%);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
