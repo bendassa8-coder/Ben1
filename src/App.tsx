@@ -71,25 +71,26 @@ import mountainSunriseMeditationImg from "./assets/images/mountain_meditation_su
 import herbalTeaJarImg from "./assets/images/herbal_tea_jar_1787994962048.jpg";
 
 const backgroundGradients = [
-  // Theme 1: Warm Ivory Cream
+  // --- BLUSH PINK DREAM ---
   {
-    color: "#F5F4F0",
-    image: "radial-gradient(at 0% 0%, rgba(222, 223, 224, 0.45) 0px, transparent 60%), radial-gradient(at 100% 0%, rgba(185, 195, 195, 0.4) 0px, transparent 55%), radial-gradient(at 50% 100%, rgba(94, 101, 99, 0.1) 0px, transparent 65%)"
+    color: "#B9958E",
+    image: "radial-gradient(at 0% 0%, rgba(255, 255, 255, 0.2) 0px, transparent 60%), radial-gradient(at 100% 0%, rgba(200, 150, 150, 0.2) 0px, transparent 55%), radial-gradient(at 50% 100%, rgba(150, 100, 100, 0.1) 0px, transparent 65%)"
   },
-  // Theme 2: Soft Mossy Sage
   {
-    color: "#DEDFE0",
-    image: "radial-gradient(at 100% 0%, rgba(245, 244, 240, 0.5) 0px, transparent 60%), radial-gradient(at 0% 100%, rgba(185, 195, 195, 0.45) 0px, transparent 65%), radial-gradient(at 50% 50%, rgba(94, 101, 99, 0.12) 0px, transparent 70%)"
+    color: "#D7B7B1",
+    image: "radial-gradient(at 100% 0%, rgba(255, 255, 255, 0.4) 0px, transparent 60%), radial-gradient(at 0% 100%, rgba(200, 150, 150, 0.1) 0px, transparent 65%), radial-gradient(at 50% 50%, rgba(180, 120, 120, 0.1) 0px, transparent 70%)"
   },
-  // Theme 3: Airy Mineral Slate Blue-Gray
   {
-    color: "#B9C3C3",
-    image: "radial-gradient(at 0% 0%, rgba(222, 223, 224, 0.42) 0px, transparent 60%), radial-gradient(at 100% 100%, rgba(94, 101, 99, 0.25) 0px, transparent 65%), radial-gradient(at 50% 50%, rgba(245, 244, 240, 0.4) 0px, transparent 70%)"
+    color: "#EBCDC5",
+    image: "radial-gradient(at 0% 0%, rgba(255, 255, 255, 0.5) 0px, transparent 60%), radial-gradient(at 100% 100%, rgba(220, 180, 180, 0.2) 0px, transparent 65%), radial-gradient(at 50% 50%, rgba(200, 160, 160, 0.1) 0px, transparent 70%)"
   },
-  // Theme 4: Deep Charcoal Olive Green
   {
-    color: "#5E6563",
-    image: "radial-gradient(at 0% 0%, rgba(185, 195, 195, 0.3) 0px, transparent 65%), radial-gradient(at 100% 100%, rgba(245, 244, 240, 0.25) 0px, transparent 60%), radial-gradient(at 50% 50%, rgba(222, 223, 224, 0.22) 0px, transparent 70%)"
+    color: "#F6E9E6",
+    image: "radial-gradient(at 100% 100%, rgba(255, 255, 255, 0.6) 0px, transparent 65%), radial-gradient(at 0% 0%, rgba(230, 200, 200, 0.2) 0px, transparent 60%), radial-gradient(at 50% 50%, rgba(220, 180, 180, 0.1) 0px, transparent 70%)"
+  },
+  {
+    color: "#C8B5A6",
+    image: "radial-gradient(at 0% 100%, rgba(255, 255, 255, 0.3) 0px, transparent 65%), radial-gradient(at 100% 0%, rgba(200, 180, 160, 0.2) 0px, transparent 60%), radial-gradient(at 50% 50%, rgba(180, 160, 140, 0.1) 0px, transparent 70%)"
   }
 ];
 
@@ -116,7 +117,7 @@ export default function App() {
   useEffect(() => {
     const bgInterval = setInterval(() => {
       setBgThemeIndex((prev) => (prev + 1) % backgroundGradients.length);
-    }, 7000);
+    }, 10000);
     return () => clearInterval(bgInterval);
   }, []);
 
@@ -132,7 +133,6 @@ export default function App() {
   });
 
   const heroImages = [
-    mountainSunriseMeditationImg,
     romanticSpaCandlesImg,
     maldivesBeachImg,
     heroZenLotusImg,
@@ -201,7 +201,7 @@ export default function App() {
     if (activeCategory !== "overview") return;
     const interval = setInterval(() => {
       setCurrentHeroIndex((prev) => (prev + 1) % heroImages.length);
-    }, 6000);
+    }, 10000);
     return () => clearInterval(interval);
   }, [activeCategory, heroImages.length]);
 
@@ -338,7 +338,7 @@ export default function App() {
     <div className="animate-in fade-in duration-700">
       {/* HERO SECTION */}
       <div className="relative h-screen min-h-[640px] w-full flex items-center overflow-hidden">
-        <div className="absolute inset-0 z-0 bg-black">
+        <div className="absolute inset-0 z-0">
           {heroImages.map((imgSrc, idx) => (
             <div
               key={`hero-bg-layer-${idx}`}
@@ -354,15 +354,16 @@ export default function App() {
               />
             </div>
           ))}
-          <div className="absolute inset-0 bg-black/45 z-20" />
+          {/* Removed overlay so images look completely natural */}
+          <div className="absolute inset-0 bg-transparent z-20 pointer-events-none" />
         </div>
 
-        <div className="relative z-10 px-6 sm:px-16 w-full max-w-5xl mx-auto text-white pt-24 sm:pt-32 md:pt-36 flex flex-col items-center text-center">
+        <div className={`relative z-10 px-6 sm:px-16 w-full max-w-5xl mx-auto pt-24 sm:pt-32 md:pt-36 flex flex-col items-center text-center text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]`}>
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="text-base sm:text-lg md:text-xl tracking-[0.22em] font-bold uppercase mb-4 drop-shadow-sm text-mineral-100 text-center"
+            className={`text-base sm:text-lg md:text-xl tracking-[0.22em] font-bold uppercase mb-4 drop-shadow-sm text-center text-white/95 font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]`}
           >
             {t.hero.welcome}
           </motion.p>
@@ -387,19 +388,22 @@ export default function App() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.35, ease: "easeOut" }}
-            className="text-white/95 max-w-3xl text-lg sm:text-xl md:text-2xl mb-10 font-normal leading-relaxed drop-shadow text-center mx-auto"
+            className={`max-w-3xl text-lg sm:text-xl md:text-2xl mb-10 font-normal leading-relaxed drop-shadow text-center mx-auto text-white/95 font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]`}
           >
             {lang === "en"
               ? "Discover our selection of therapeutic massages, restorative body rituals, and nourishing botanical oil treatments designed for deep relaxation and muscle recovery."
               : "Tutustu valikoituihin terapeuttisiin hierontoihimme, palauttaviin vartalorituaaleihimme ja hoitaviin kasviöljyhoitoihimme."}
           </motion.p>
+
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-2xl mx-auto">
             <motion.button
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
               onClick={() => navigateToCategory("booking")}
-              className="w-full sm:w-auto sm:flex-1 sm:min-w-[180px] text-center justify-center inline-flex items-center bg-white/15 backdrop-blur-md text-white border border-white/40 hover:bg-white/30 hover:border-white/80 px-6 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm tracking-[0.16em] uppercase font-semibold transition-all duration-300 rounded-full cursor-pointer shadow-md active:scale-95"
+              className={`w-full sm:w-auto sm:flex-1 sm:min-w-[180px] text-center justify-center inline-flex items-center px-6 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm tracking-[0.16em] uppercase font-semibold transition-all duration-300 rounded-full cursor-pointer shadow-md active:scale-95 ${
+                "bg-white/15 backdrop-blur-md text-white border border-white/40 hover:bg-white/30 hover:border-white/80"
+              }`}
             >
               {t.hero.bookBtn}
             </motion.button>
@@ -408,7 +412,9 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
               onClick={() => navigateToCategory("treatments")}
-              className="w-full sm:w-auto sm:flex-1 sm:min-w-[180px] text-center justify-center inline-flex items-center bg-white/15 backdrop-blur-md text-white border border-white/40 hover:bg-white/30 hover:border-white/80 px-6 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm tracking-[0.16em] uppercase font-semibold transition-all duration-300 rounded-full cursor-pointer shadow-md active:scale-95"
+              className={`w-full sm:w-auto sm:flex-1 sm:min-w-[180px] text-center justify-center inline-flex items-center px-6 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm tracking-[0.16em] uppercase font-semibold transition-all duration-300 rounded-full cursor-pointer shadow-md active:scale-95 ${
+                "bg-white/15 backdrop-blur-md text-white border border-white/40 hover:bg-white/30 hover:border-white/80"
+              }`}
             >
               {t.nav.treatments}
             </motion.button>
@@ -417,7 +423,9 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
               onClick={() => navigateToCategory("giftcards")}
-              className="w-full sm:w-auto sm:flex-1 sm:min-w-[180px] text-center justify-center inline-flex items-center bg-white/15 backdrop-blur-md text-white border border-white/40 hover:bg-white/30 hover:border-white/80 px-6 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm tracking-[0.16em] uppercase font-semibold transition-all duration-300 rounded-full cursor-pointer shadow-md active:scale-95"
+              className={`w-full sm:w-auto sm:flex-1 sm:min-w-[180px] text-center justify-center inline-flex items-center px-6 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm tracking-[0.16em] uppercase font-semibold transition-all duration-300 rounded-full cursor-pointer shadow-md active:scale-95 ${
+                "bg-white/15 backdrop-blur-md text-white border border-white/40 hover:bg-white/30 hover:border-white/80"
+              }`}
             >
               {t.nav.giftcards}
             </motion.button>
@@ -425,15 +433,15 @@ export default function App() {
         </div>
 
         {/* HERO WALL CAROUSEL INDICATORS */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-black/30 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
+        <div className={`absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-4 py-2 rounded-full border transition-colors duration-500 ${'bg-black/30 border-white/20'} backdrop-blur-md`}>
           {heroImages.map((_, idx) => (
             <button
               key={`hero-dot-${idx}`}
               onClick={() => setCurrentHeroIndex(idx)}
               className={`h-2.5 rounded-full transition-all duration-500 cursor-pointer ${
                 idx === currentHeroIndex
-                  ? "w-8 bg-mineral-700"
-                  : "w-2.5 bg-white/50 hover:bg-white"
+                  ? "w-8 bg-white"
+                  : "w-2.5 bg-white/50 hover:bg-white/80"
               }`}
               aria-label={`Slide ${idx + 1}`}
             />
@@ -512,12 +520,12 @@ export default function App() {
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center w-full">
         <div className="mb-10">
           <div className="flex justify-center mb-4">
-            <Flower className="text-mineral-700" size={36} strokeWidth={1.5} />
+            <Flower className={`transition-colors duration-1000 ${dynamicIcon}`} size={36} strokeWidth={1.5} />
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-mineral-900 mb-4 tracking-wide uppercase font-bold">
+          <h2 className={`text-3xl sm:text-4xl md:text-5xl font-serif mb-4 tracking-wide uppercase font-bold transition-colors duration-1000 ${dynamicTextMain}`}>
             {t.teaser.title}
           </h2>
-          <p className="text-mineral-900 max-w-2xl mx-auto px-4 font-normal text-lg sm:text-xl leading-relaxed">
+          <p className={`max-w-2xl mx-auto px-4 font-normal text-lg sm:text-xl leading-relaxed transition-colors duration-1000 ${dynamicTextSub}`}>
             {t.teaser.desc}
           </p>
         </div>
@@ -577,12 +585,12 @@ export default function App() {
       <div className="animate-in fade-in duration-700 w-full pt-10">
         <div className="mb-16 text-center">
           <div className="flex justify-center mb-4">
-            <Flower className="text-mineral-700" size={28} strokeWidth={1} />
+            <Flower className={`transition-colors duration-1000 ${dynamicIcon}`} size={28} strokeWidth={1} />
           </div>
-          <h2 className="text-3xl sm:text-4xl font-serif text-mineral-900 mb-4 tracking-widest uppercase">
+          <h2 className={`text-3xl sm:text-4xl font-serif mb-4 tracking-widest uppercase transition-colors duration-1000 ${dynamicTextMain}`}>
             {t.teaser.title}
           </h2>
-          <p className="text-mineral-900/70 max-w-2xl mx-auto px-4 font-light text-base sm:text-lg leading-relaxed">
+          <p className={`max-w-2xl mx-auto px-4 font-light text-base sm:text-lg leading-relaxed transition-colors duration-1000 ${dynamicTextSub}`}>
             {t.teaser.desc}
           </p>
         </div>
@@ -675,22 +683,36 @@ export default function App() {
     />
   );
 
+  const isDarkBg = false;
+  const dynamicTextMain = isDarkBg ? "text-white" : "text-mineral-900";
+  const dynamicTextSub = isDarkBg ? "text-white/90" : "text-mineral-900/70";
+  const dynamicIcon = isDarkBg ? "text-white/80" : "text-mineral-700";
+
   return (
     <div
-      style={{
-        backgroundColor: backgroundGradients[bgThemeIndex].color,
-        backgroundImage: backgroundGradients[bgThemeIndex].image,
-      }}
-      className="relative min-h-screen text-mineral-900 font-sans selection:bg-mineral-500 selection:text-white overflow-x-hidden transition-all duration-[2000ms] ease-in-out"
+      className={`relative min-h-screen font-sans selection:bg-mineral-500 selection:text-white overflow-x-hidden ${dynamicTextMain}`}
     >
+      {/* BACKGROUND LAYERS */}
+      {backgroundGradients.map((bg, idx) => (
+        <div
+          key={`bg-theme-${idx}`}
+          className={`fixed inset-0 w-full h-full transition-opacity duration-[2000ms] ease-in-out -z-10`}
+          style={{
+            backgroundColor: bg.color,
+            backgroundImage: bg.image,
+            opacity: bgThemeIndex === idx ? 1 : 0,
+          }}
+        />
+      ))}
+
       {/* HEADER OVERLAY */}
       <header
         className={`fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 sm:px-12 transition-all duration-300 print:hidden ${
           isMobileMenuOpen
-            ? "bg-mineral-100 text-mineral-900 py-4 shadow-lg"
+            ? isDarkBg ? "bg-black/95 text-white py-4 shadow-lg backdrop-blur-xl" : "bg-white/95 text-mineral-900 py-4 shadow-lg backdrop-blur-xl"
             : isScrolled || activeCategory !== "overview"
-            ? "bg-mineral-100/95 backdrop-blur-md text-mineral-900 shadow-md border-b border-mineral-900/10 py-3.5 sm:py-4"
-            : "bg-gradient-to-b from-black/70 via-black/30 to-transparent text-white py-5 sm:py-6"
+            ? isDarkBg ? "bg-black/40 backdrop-blur-md text-white shadow-md border-b border-white/10 py-3.5 sm:py-4" : "bg-white/50 backdrop-blur-md text-mineral-900 shadow-md border-b border-mineral-900/10 py-3.5 sm:py-4"
+            : "py-5 sm:py-6 text-white drop-shadow-md"
         }`}
       >
         <div
@@ -802,46 +824,46 @@ export default function App() {
 
         {/* MOBILE NAV */}
         {isMobileMenuOpen && (
-          <div className="fixed inset-0 w-full h-screen bg-mineral-100 text-mineral-900 flex flex-col items-center justify-center gap-8 text-xl tracking-[0.16em] uppercase font-semibold z-40">
+          <div className={`fixed inset-0 w-full h-screen flex flex-col items-center justify-center gap-8 text-xl tracking-[0.16em] uppercase font-semibold z-40 transition-colors duration-500 ${isDarkBg ? "bg-black/95 text-white backdrop-blur-xl" : "bg-white/95 text-mineral-900 backdrop-blur-xl"}`}>
             <div className="relative z-10 flex flex-col items-center gap-8">
               <button
-                className="text-mineral-900 hover:text-mineral-700 transition-colors cursor-pointer"
+                className="hover:opacity-70 transition-colors cursor-pointer"
                 onClick={() => navigateToCategory("overview")}
               >
                 {t.nav.home}
               </button>
               <button
-                className="text-mineral-900 hover:text-mineral-700 transition-colors cursor-pointer"
+                className="hover:opacity-70 transition-colors cursor-pointer"
                 onClick={() => navigateToCategory("treatments")}
               >
                 {t.nav.treatments}
               </button>
               <button
-                className="text-mineral-900 hover:text-mineral-700 transition-colors cursor-pointer"
+                className="hover:opacity-70 transition-colors cursor-pointer"
                 onClick={() => navigateToCategory("oils")}
               >
                 {t.nav.oils}
               </button>
               <button
-                className="text-mineral-900 hover:text-mineral-700 transition-colors cursor-pointer"
+                className="hover:opacity-70 transition-colors cursor-pointer"
                 onClick={() => navigateToCategory("about")}
               >
                 {t.nav.about}
               </button>
               <button
-                className="text-mineral-900 hover:text-mineral-700 transition-colors cursor-pointer"
+                className="hover:opacity-70 transition-colors cursor-pointer"
                 onClick={() => navigateToCategory("contact")}
               >
                 {t.nav.contact}
               </button>
               <button
-                className="text-mineral-900 hover:text-mineral-700 transition-colors cursor-pointer"
+                className="hover:opacity-70 transition-colors cursor-pointer"
                 onClick={() => navigateToCategory("giftcards")}
               >
                 {t.nav.giftcards}
               </button>
               <button
-                className="text-mineral-900 hover:text-mineral-700 transition-colors cursor-pointer"
+                className="hover:opacity-70 transition-colors cursor-pointer"
                 onClick={() => navigateToCategory("booking")}
               >
                 {t.nav.book}

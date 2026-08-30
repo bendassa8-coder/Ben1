@@ -31,17 +31,17 @@
      15. F&B Ocean Trench:   #2A3B43
      16. BM Deep Ocean:      #09373D
   */
-  --color-mineral-950: #09373D; /* Deepest sea ocean anchor for headings */
-  --color-mineral-900: #2A3B43; /* Rich ocean trench charcoal for body text */
-  --color-mineral-800: #314951; /* Coastal slate */
-  --color-mineral-700: #005B6C; /* Oceanside teal highlight */
-  --color-mineral-600: #4C6E76; /* Aegean Teal secondary focus */
-  --color-mineral-500: #5B7E86; /* Stone Blue interactive borders */
-  --color-mineral-400: #7BA09F; /* Drizzle soft blue */
-  --color-mineral-300: #BAC7C5; /* Woodlawn Blue dividers */
-  --color-mineral-200: #CDD2CE; /* Sea Salt light background plate */
-  --color-mineral-100: #D1DED9; /* Healing Aloe softest backdrop */
-  --color-mineral-50:  #FAFBFB; /* Pure crisp sea mist white */
+  --color-mineral-950: #4A3B36; /* Darkest taupe for deep text */
+  --color-mineral-900: #62534C; /* Dark taupe for body text */
+  --color-mineral-800: #B9958E; /* Swatch 1 - Dark dusty pink */
+  --color-mineral-700: #C8B5A6; /* Swatch 5 - Warm taupe */
+  --color-mineral-600: #D7B7B1; /* Swatch 2 - Dusty pink */
+  --color-mineral-500: #EBCDC5; /* Swatch 3 - Light peach/pink */
+  --color-mineral-400: #EBCDC5; 
+  --color-mineral-300: #F6E9E6; /* Swatch 4 - Off-white pink */
+  --color-mineral-200: #F6E9E6; 
+  --color-mineral-100: #FDFBFB; /* Derived light background plate */
+  --color-mineral-50:  #FFFFFF; /* Pure crisp sea mist white */
   
   /* Redefine white as a clean light sea-mist glass plate */
   --color-white: #FAFBFB;
@@ -59,8 +59,8 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  background-color: #D1DED9;
-  color: #2A3B43;
+  background-color: #F6E9E6;
+  color: #62534C;
 }
 
 @layer utilities {
